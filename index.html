@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 1.5 — Algorithm Types</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #222;
+      background: #f5f5f5;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 3rem 2.5rem;
+      border: 1px solid #ddd;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 2px solid #222;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    header .label {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: #222;
+      color: #fff;
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: bold;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.25rem;
+      font-family: sans-serif;
+    }
+
+    /* ── Section headings ── */
+    h2 {
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+      margin-top: 2.5rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    p { margin-bottom: 0.85rem; }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e8e8e8;
+      margin: 2.5rem 0;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e8e8e8;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* ── Algorithm meta line ── */
+    .algo-meta {
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .algo-meta .type {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: #222;
+      color: #fff;
+      padding: 0.1rem 0.45rem;
+    }
+
+    .algo-meta .type.unsup {
+      background: #666;
+    }
+
+    .algo-meta .domains {
+      color: #999;
+      font-size: 0.78rem;
+    }
+
+    /* ── Sub-label inside algorithm entry ── */
+    .sub-label {
+      font-family: sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── Stats row in header ── */
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #222;
+      font-family: sans-serif;
+      line-height: 1.3;
+    }
+
+    /* ── Comparison table ── */
+    .table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: sans-serif;
+      font-size: 0.82rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.45rem 0.7rem;
+      border-bottom: 2px solid #222;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.4rem 0.7rem;
+      border-bottom: 1px solid #ececec;
+      color: #333;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { color: #999; font-size: 0.75rem; }
+    tbody td:nth-child(2) { font-weight: bold; color: #222; }
+
+    .check { color: #222; font-weight: bold; }
+    .dash  { color: #ccc; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <span class="label">Portfolio Artifact &mdash; Assignment 1.5</span>
+    <h1>Machine Learning Algorithm Types &amp; Applications</h1>
+    <p>10 ML algorithms across supervised and unsupervised learning, mapped to four domains: Tabular Data, Computer Vision, NLP, and Generative AI.</p>
+    <div class="stats">
+      <div class="stat"><strong>10</strong>Algorithms</div>
+      <div class="stat"><strong>4</strong>Domains</div>
+      <div class="stat"><strong>2</strong>Learning Types</div>
+      <div class="stat"><strong>30+</strong>Use Cases</div>
+    </div>
+  </header>
+
+
+  <!-- ═══ SUPERVISED ═══ -->
+  <h2>Supervised Learning &mdash; learns from labeled data to predict outcomes</h2>
+
+  <!-- 01 -->
+  <h3>01 &mdash; Linear Regression</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">Tabular Data</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>The model fits a straight line (or hyperplane) through data points by minimizing the sum of squared differences between predicted and actual values. Each feature gets a learned weight (slope).</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Predicting house prices based on size, location, and age</li>
+    <li>Forecasting sales revenue from advertising spend</li>
+    <li>Estimating patient medical costs from health metrics</li>
+    <li>Stock price trend estimation</li>
+  </ul>
+
+  <!-- 02 -->
+  <h3>02 &mdash; Decision Tree</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">Tabular Data</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Splits data into branches using feature-based rules (e.g., &ldquo;age &gt; 30?&rdquo;), recursively partitioning until reaching leaf nodes that hold predictions. The branching logic can be printed as plain human-readable rules.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Loan approval decisions at banks</li>
+    <li>Medical diagnosis triage systems</li>
+    <li>Customer churn prediction</li>
+    <li>Email spam classification</li>
+  </ul>
+
+  <!-- 03 -->
+  <h3>03 &mdash; Random Forest</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">Tabular Data</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Runs hundreds of decision trees, each trained on a random data subset (bagging). Each tree votes; majority wins. This reduces the overfitting you get from relying on a single tree.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Credit risk scoring in finance</li>
+    <li>Disease risk prediction in healthcare</li>
+    <li>Fraud detection in e-commerce</li>
+    <li>Feature importance ranking in data science pipelines</li>
+  </ul>
+
+  <!-- 04 -->
+  <h3>04 &mdash; Support Vector Machine (SVM)</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">Tabular Data &middot; NLP</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Finds the hyperplane that puts the widest gap between classes. Kernel functions (RBF, polynomial) can project non-linearly separable data into higher dimensions where a clean split is possible.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Handwritten digit recognition (MNIST)</li>
+    <li>Text classification and sentiment analysis</li>
+    <li>Bioinformatics &mdash; protein structure classification</li>
+    <li>Image-based face detection</li>
+  </ul>
+
+  <!-- 05 -->
+  <h3>05 &mdash; Convolutional Neural Network (CNN)</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">Computer Vision</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Learnable filters (kernels) slide across an image to pick up features like edges, textures, and shapes. Each stacked layer abstracts further, turning raw pixels into class predictions or bounding boxes.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Medical image analysis (X-ray, MRI, CT scans)</li>
+    <li>Self-driving car object detection (YOLO, Faster R-CNN)</li>
+    <li>Facial recognition in security systems</li>
+    <li>Quality control defect detection in manufacturing</li>
+  </ul>
+
+  <!-- 06 -->
+  <h3>06 &mdash; Transformer (BERT / GPT)</h3>
+  <div class="algo-meta">
+    <span class="type">Supervised</span>
+    <span class="domains">NLP &middot; Generative AI</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Self-attention lets the model weigh every word against every other word in a sequence at once, rather than reading left to right like an RNN. This is what allows it to hold context across long passages.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>ChatGPT / Claude conversational AI assistants</li>
+    <li>Google Search semantic ranking (BERT)</li>
+    <li>Automatic code completion (GitHub Copilot)</li>
+    <li>Machine translation (DeepL, Google Translate)</li>
+  </ul>
+
+  <hr>
+
+  <!-- ═══ UNSUPERVISED ═══ -->
+  <h2>Unsupervised Learning &mdash; discovers structure in data without labels</h2>
+
+  <!-- 07 -->
+  <h3>07 &mdash; K-Means Clustering</h3>
+  <div class="algo-meta">
+    <span class="type unsup">Unsupervised</span>
+    <span class="domains">Tabular Data</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Assigns each data point to the nearest of K centroids, recalculates the centroids, and repeats until they stop moving. You pick K before training. It minimizes within-cluster variance (inertia).</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Customer segmentation for targeted marketing</li>
+    <li>Document topic clustering for search engines</li>
+    <li>Compressing images by reducing the color palette</li>
+    <li>Anomaly detection in network security</li>
+  </ul>
+
+  <!-- 08 -->
+  <h3>08 &mdash; Principal Component Analysis (PCA)</h3>
+  <div class="algo-meta">
+    <span class="type unsup">Unsupervised</span>
+    <span class="domains">Tabular Data &middot; Computer Vision</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Projects data onto a smaller set of axes (principal components) that capture the most variance, derived from eigen decomposition of the covariance matrix. The result is a lower-dimensional version of the data with most of the signal preserved.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Face recognition preprocessing (eigenfaces)</li>
+    <li>Genomics &mdash; visualizing high-dimensional gene expression data</li>
+    <li>Noise reduction in signal processing</li>
+    <li>Preprocessing step before training other ML models</li>
+  </ul>
+
+  <!-- 09 -->
+  <h3>09 &mdash; Generative Adversarial Network (GAN)</h3>
+  <div class="algo-meta">
+    <span class="type unsup">Unsupervised</span>
+    <span class="domains">Generative AI &middot; Computer Vision</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>Two networks compete. The Generator makes fake samples; the Discriminator tries to spot them. Each gets better as the other improves, until the Generator produces outputs a human cannot reliably distinguish from real data.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Photorealistic face generation (StyleGAN &mdash; thispersondoesnotexist.com)</li>
+    <li>DeepFake video synthesis</li>
+    <li>Synthetic medical imaging data augmentation</li>
+    <li>Artistic style transfer and image-to-image translation</li>
+  </ul>
+
+  <!-- 10 -->
+  <h3>10 &mdash; Diffusion Model</h3>
+  <div class="algo-meta">
+    <span class="type unsup">Unsupervised</span>
+    <span class="domains">Generative AI &middot; Computer Vision</span>
+  </div>
+  <div class="sub-label">How it works</div>
+  <p>The forward process adds Gaussian noise to an image step by step until only noise remains. A U-Net is trained to reverse this, one step at a time. At inference, you start with pure noise and denoise it &mdash; guided by a text prompt &mdash; until a coherent image appears.</p>
+  <div class="sub-label">Use cases</div>
+  <ul>
+    <li>Text-to-image generation (Stable Diffusion, DALL-E 3, Midjourney)</li>
+    <li>Drug molecule design and protein structure generation</li>
+    <li>High-resolution image inpainting and editing</li>
+    <li>Video generation (Sora, Runway Gen-3)</li>
+  </ul>
+
+  <hr>
+
+  <!-- ═══ COMPARISON TABLE ═══ -->
+  <h2>At a Glance</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Algorithm</th>
+          <th>Type</th>
+          <th>Tabular</th>
+          <th>Vision</th>
+          <th>NLP</th>
+          <th>Gen AI</th>
+          <th>Key Strength</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>Linear Regression</td>
+          <td>Supervised</td>
+          <td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>Simple, fast, interpretable baseline</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>Decision Tree</td>
+          <td>Supervised</td>
+          <td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>Human-readable rule-based decisions</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>Random Forest</td>
+          <td>Supervised</td>
+          <td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>Robust, handles missing data &amp; noise</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>SVM</td>
+          <td>Supervised</td>
+          <td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="dash">&mdash;</td>
+          <td>Excellent on small high-dimensional datasets</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>CNN</td>
+          <td>Supervised</td>
+          <td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>State-of-art spatial feature extraction</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>Transformer</td>
+          <td>Supervised</td>
+          <td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td>
+          <td>Long-range context, foundation for LLMs</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td>K-Means</td>
+          <td>Unsupervised</td>
+          <td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>Scalable, simple data segmentation</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td>PCA</td>
+          <td>Unsupervised</td>
+          <td class="check">&#10003;</td><td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td>
+          <td>Noise removal &amp; dimensionality reduction</td>
+        </tr>
+        <tr>
+          <td>09</td>
+          <td>GAN</td>
+          <td>Unsupervised</td>
+          <td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="check">&#10003;</td>
+          <td>Photorealistic image &amp; video synthesis</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Diffusion Model</td>
+          <td>Unsupervised</td>
+          <td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="dash">&mdash;</td><td class="check">&#10003;</td>
+          <td>Highest quality text-to-image generation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+
+</div>
+</body>
+</html>
